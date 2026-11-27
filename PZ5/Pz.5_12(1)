@@ -1,0 +1,23 @@
+#1. Составить функцию, которая выполнит суммирование числового ряда
+
+def sum_series(n, m):
+    t = 0
+    for i in range(n, m + 1):
+        t += i
+    return t
+
+
+def input_int(message):  #запрос целого числа
+    while True:
+        try:
+            return int(input(message))
+        except ValueError:
+            print("Неправильно ввели!")
+
+
+# Основная программа
+n = input_int("Введите начало ряда n: ")
+m = input_int("Введите конец ряда m: ")
+if n > m:
+    n, m = m, n  # упорядочиваем границы, чтобы ряд всегда шёл по возрастанию
+print(f"Сумма чисел ряда от {n} до {m}: ", sum_series(n, m))
