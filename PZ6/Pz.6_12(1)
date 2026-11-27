@@ -1,0 +1,32 @@
+#1. Дан список A размера N (N — нечетное число). Вывести его элементы с нечетными номерами в порядке убывания номеров: AN, AN-2, AN-4, ..., A1. Условный оператор не использовать.
+
+import random
+
+def input_int(message):
+    while True:
+        try:
+            return int(input(message))
+        except ValueError:
+            print('Неправильно ввели!')
+
+
+def print_list(d):
+    for element in d:
+        print(element, end=' ')
+    print()
+
+
+n = input_int('Введи размер списка (нечётное число): ')
+while n % 2 == 0:
+    n = input_int('Размер должен быть нечётным! Повторите ввод: ')
+
+a = []
+t = 0
+while t < n:
+    a.append(random.randint(0, 100))
+    t += 1
+
+print('Исходный список:')
+print_list(a)
+print('Элементы с нечётными номерами в порядке убывания номеров:')
+print_list(a[::-2])
