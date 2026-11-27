@@ -1,0 +1,44 @@
+#2. Дан список размера N. Найти два соседних элемента, сумма которых максимальна, и вывести эти элементы в порядке возрастания их индексов.
+
+import random
+
+
+def input_int(message):
+    """Запрашивает целое число с обработкой исключений."""
+    while True:
+        try:
+            return int(input(message))
+        except ValueError:
+            print('Неправильно ввели!')
+
+
+def print_list(d):
+    """Выводит элементы списка в строку через пробел."""
+    for element in d:
+        print(element, end=' ')
+    print()
+
+
+n = input_int('Введи размер списка: ')
+
+a = []
+t = 0
+while t < n:
+    a.append(random.randint(-50, 50))
+    t += 1
+
+print('Исходный список:')
+print_list(a)
+
+# Ищем пару соседних элементов с максимальной суммой
+max_sum = a[0] + a[1]
+index = 0
+t = 1
+while t < n - 1:
+    if a[t] + a[t + 1] > max_sum:
+        max_sum = a[t] + a[t + 1]
+        index = t
+    t += 1
+
+print('Максимальная сумма соседних элементов:', max_sum)
+print('Найденные элементы:', a[index], a[index + 1])
