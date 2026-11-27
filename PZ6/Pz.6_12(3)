@@ -1,0 +1,39 @@
+#3. Дан список размера N и целое число K (1 < K < N). Осуществить сдвиг элементов списка вправо на K позиций (при этом A1 перейдет в AK+1, A2 — в AK+2, ..AN-K — в AN, а исходное значение K последних элементов будет потеряно). Первые K элементов полученного списка положить равными 0.
+
+import random
+
+
+def input_int(message):
+    """Запрашивает целое число с обработкой исключений."""
+    while True:
+        try:
+            return int(input(message))
+        except ValueError:
+            print('Неправильно ввели!')
+
+
+def print_list(d):
+    """Выводит элементы списка в строку через пробел."""
+    for element in d:
+        print(element, end=' ')
+    print()
+
+
+n = input_int('Введи размер списка: ')
+k = input_int('Введи число K (1 < K < N): ')
+while not 1 < k < n:
+    k = input_int('K должно удовлетворять условию 1 < K < N! Повторите ввод: ')
+
+a = []
+t = 0
+while t < n:
+    a.append(random.randint(0, 100))
+    t += 1
+
+print('Исходный список:')
+print_list(a)
+
+b = [0] * k + a[:n - k]
+
+print('Результирующий список:')
+print_list(b)
